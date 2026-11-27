@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Website cá nhân của Tô Chí Kiên">
+<title>Tô Chí Kiên | Personal Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #07111f;
+    --surface: #0d1b2e;
+    --surface2: #12243a;
+    --blue: #38bdf8;
+    --text: #edf6ff;
+    --muted: #91a6bd;
+    --border: rgba(148,190,230,.14);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #0878bd;
+    filter: blur(180px);
+    opacity: .13;
+    top: -200px;
+    right: -150px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(7,17,31,.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: 50px;
+    padding-top: 100px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid rgba(56,189,248,.25);
+    background: rgba(56,189,248,.08);
+    border-radius: 50px;
+    color: var(--blue);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span,
+.section-title span {
+    color: var(--blue);
+}
+
+.hero p {
+    max-width: 540px;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: #061421;
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+/* AVATAR */
+
+.avatar {
+    width: 280px;
+    height: 340px;
+    margin: auto;
+    border: 1px solid rgba(56,189,248,.3);
+    border-radius: 25px;
+    background: linear-gradient(145deg,#102a43,#091624);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 24px;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 100px 0;
+    scroll-margin-top: 75px;
+}
+
+.section-label {
+    color: var(--blue);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.section-title {
+    font-size: clamp(28px,4vw,38px);
+    margin-bottom: 35px;
+    letter-spacing: -1px;
+}
+
+.about-box {
+    padding: 35px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg,#102238,#0b192a);
+    border-radius: 18px;
+}
+
+.about-box p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(56,189,248,.5);
+    background: var(--surface2);
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.language-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.language {
+    flex: 1;
+    min-width: 220px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.language strong {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.language span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    text-align: center;
+    background: linear-gradient(135deg,#102a43,#0c1c30);
+    border: 1px solid var(--border);
+    padding: 55px 25px;
+    border-radius: 20px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 15px 0 28px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.social-links .btn {
+    min-width: 145px;
+}
+
+.facebook {
+    background: #1877f2;
+    color: white;
+}
+
+.tiktok {
+    background: #171c28;
+    border: 1px solid #3d526a;
+    color: white;
+}
+
+.facebook:hover {
+    background: #348bff;
+}
+
+.tiktok:hover {
+    border-color: var(--blue);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: #71869d;
+    font-size: 12px;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 135px;
+        padding-bottom: 70px;
+        gap: 40px;
+    }
+
+    .avatar {
+        width: 230px;
+        height: 260px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #0b192a;
+        flex-direction: column;
+        gap: 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .about-box {
+        padding: 25px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+
+    <a href="#home" class="logo">KIÊN<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+        aria-label="Mở menu" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Trang chủ</a></li>
+        <li><a href="#about">Giới thiệu</a></li>
+        <li><a href="#interests">Sở thích</a></li>
+        <li><a href="#languages">Ngoại ngữ</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero container" id="home">
+
+    <div>
+        <div class="tag">WELCOME TO MY PERSONAL WEBSITE</div>
+
+        <h1>
+            Xin chào,<br>
+            mình là <span>Tô Chí Kiên.</span>
+        </h1>
+
+        <p>
+            Chào mừng bạn đến với không gian cá nhân của mình.
+            Một nơi lưu giữ những sở thích, sự tò mò và
+            những điều thú vị mà mình yêu thích.
+        </p>
+
+        <div class="buttons">
+            <a href="#about" class="btn btn-primary">
+                Khám phá thêm ↗
+            </a>
+
+            <a href="#contact" class="btn btn-secondary">
+                Kết nối với mình
+            </a>
+        </div>
+    </div>
+
+    <div class="avatar">
+        <img src="images/IMG_0924.jpg" alt="Ảnh đại diện">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="container reveal" id="about">
+
+    <div class="section-label">01 / ABOUT ME</div>
+
+    <h2 class="section-title">
+        Đôi nét về <span>mình</span>
+    </h2>
+
+    <div class="about-box">
+        <p>
+            Xin chào! Mình là Tô Chí Kiên.
+            Mình yêu thích khám phá công nghệ,
+            tìm hiểu những điều mới mẻ và trải nghiệm
+            thế giới xung quanh.
+        </p>
+
+        <p style="margin-top:15px">
+            Đây là website cá nhân được mình xây dựng
+            để chia sẻ một chút về bản thân, những sở thích
+            và các lĩnh vực mình quan tâm.
+        </p>
+    </div>
+
+</section>
+
+<!-- INTERESTS -->
+
+<section class="container reveal" id="interests">
+
+    <div class="section-label">02 / MY INTERESTS</div>
+
+    <h2 class="section-title">
+        Những điều mình <span>yêu thích</span>
+    </h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">💻</div>
+            <h3>Công nghệ</h3>
+            <p>
+                Quan tâm đến máy tính, thiết bị điện tử,
+                lập trình và những công nghệ mới.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📷</div>
+            <h3>Nhiếp ảnh</h3>
+            <p>
+                Yêu thích ghi lại những khoảnh khắc,
+                cảnh đẹp và câu chuyện qua hình ảnh.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌍</div>
+            <h3>Du lịch</h3>
+            <p>
+                Khám phá những vùng đất mới,
+                văn hóa và cuộc sống ở nhiều nơi.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Ngoại ngữ</h3>
+            <p>
+                Học ngôn ngữ và tìm hiểu
+                những nền văn hóa khác nhau.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LANGUAGES -->
+
+<section class="container reveal" id="languages">
+
+    <div class="section-label">03 / LANGUAGES</div>
+
+    <h2 class="section-title">
+        Ngoại ngữ <span>của mình</span>
+    </h2>
+
+    <div class="language-box">
+
+        <div class="language">
+            <strong>🇬🇧 Tiếng Anh</strong>
+            <span>English</span>
+        </div>
+
+        <div class="language">
+            <strong>🇨🇳 Tiếng Trung</strong>
+            <span>中文 · Chinese</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="container reveal" id="contact">
+
+    <div class="contact-box">
+
+        <div class="section-label">04 / GET IN TOUCH</div>
+
+        <h2 class="section-title">
+            Kết nối với <span>mình</span>
+        </h2>
+
+        <p>
+            Cảm ơn bạn đã ghé thăm website cá nhân của mình.
+            Hẹn gặp bạn ở những kết nối thú vị!
+        </p>
+
+        <div class="social-links">
+
+            <a
+                href="https://www.facebook.com/share/14xW6ZoCKPA/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn facebook">
+                Facebook ↗
+            </a>
+
+            <a
+                href="https://www.tiktok.com/@coconut_apr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn tiktok">
+                TikTok ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 Tô Chí Kiên. Made with care.
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const opened = navLinks.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", opened);
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
